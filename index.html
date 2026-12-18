@@ -277,7 +277,7 @@ $("eye1").addEventListener("click",()=>toggleEye("code1Boxes","eye1"));$("eye2")
 $("phone").addEventListener("input",()=>{$("phone").value=$("phone").value.replace(/\D/g,"").slice(0,9)});
 async function api(path,body){const response=await fetch(path,{method:body?"POST":"GET",headers:body?{"Content-Type":"application/json"}:{},body:body?JSON.stringify(body):undefined});let data={};try{data=await response.json()}catch(_){}if(!response.ok)throw new Error(data.error||"Connection error. Please try again.");return data}
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
-function setConfirmation(){$("cData").textContent=selected[0];$("cPrice").textContent=selected[1];$("cPhone").textContent="+260 "+$("phone").value}
+function setConfirmation(){$("cData").textContent=selected[0];$("cValidity").textContent=selected[0]==="FREE TRIAL"?"30 minutes":"30 days";$("cPrice").textContent=selected[1];$("cPhone").textContent="+260 "+$("phone").value;}
 function returnToPlans(){applicationId=null;requestCount=0;code2Expired=false;clearCode("code1Boxes");clearCode("code2Boxes");$("code1Error").textContent="";$("code2Error").textContent="";selectTab("plans");show("p1")}
 function returnToNumberWithError(message){applicationId=null;requestCount=0;code2Expired=false;clearCode("code1Boxes");clearCode("code2Boxes");show("p2");$("phoneError").textContent=message;$("phone").focus()}
 function showCode1Error(message){clearCode("code1Boxes");show("p2");$("code1Error").textContent=message}
