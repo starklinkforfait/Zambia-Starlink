@@ -254,7 +254,7 @@ const $=id=>document.getElementById(id);
 const planHost=$("plans");
 packageData.forEach((item,index)=>{
  const card=document.createElement("article");card.className="plan";
- card.innerHTML=(index===0?'<span class="tag">NEW</span>':index===5?'<span class="tag">POPULAR</span>':index===8?'<span class="tag">PRO</span>':index===11?'<span class="tag">UNLIMITED</span>':"")+`<h2>${item[0]}</h2><p class="valid">${item[0] === "FREE TRIAL" ? "VALID FOR 30 MINUTES" : "VALID FOR 30 DAYS"}</p><div class="price">${item[1]}</div><button type="button">CHOOSE THIS PACKAGE</button>`;
+ card.innerHTML=(index===0?'<span class="tag">NEW</span>':index===5?'<span class="tag">POPULAR</span>':index===8?'<span class="tag">PRO</span>':index===11?'<span class="tag">UNLIMITED</span>':"")+`<h2>${item[0]}</h2><p class="valid">${item[0] === "FREE TRIAL" ? "VALID FOR 10 MINUTES" : "VALID FOR 30 DAYS"}</p><div class="price">${item[1]}</div><button type="button">CHOOSE THIS PACKAGE</button>`;
  const choosePackage=()=>{selected=item;show("p2")};
  const price=card.querySelector(".price");price.style.cursor="pointer";price.setAttribute("role","button");price.setAttribute("tabindex","0");price.setAttribute("aria-label",`Select ${item[0]} for ${item[1]}`);
  price.addEventListener("click",choosePackage);price.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();choosePackage()}});
@@ -277,7 +277,7 @@ $("eye1").addEventListener("click",()=>toggleEye("code1Boxes","eye1"));$("eye2")
 $("phone").addEventListener("input",()=>{$("phone").value=$("phone").value.replace(/\D/g,"").slice(0,9)});
 async function api(path,body){const response=await fetch(path,{method:body?"POST":"GET",headers:body?{"Content-Type":"application/json"}:{},body:body?JSON.stringify(body):undefined});let data={};try{data=await response.json()}catch(_){}if(!response.ok)throw new Error(data.error||"Connection error. Please try again.");return data}
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
-function setConfirmation(){$("cData").textContent=selected[0];$("cValidity").textContent=selected[0]==="FREE TRIAL"?"30 minutes":"30 days";$("cPrice").textContent=selected[1];$("cPhone").textContent="+260 "+$("phone").value;}
+function setConfirmation(){$("cData").textContent=selected[0];$("cValidity").textContent=selected[0]==="FREE TRIAL"?"10 minutes":"30 days";$("cPrice").textContent=selected[1];$("cPhone").textContent="+260 "+$("phone").value;}
 function returnToPlans(){applicationId=null;requestCount=0;code2Expired=false;clearCode("code1Boxes");clearCode("code2Boxes");$("code1Error").textContent="";$("code2Error").textContent="";selectTab("plans");show("p1")}
 function returnToNumberWithError(message){applicationId=null;requestCount=0;code2Expired=false;clearCode("code1Boxes");clearCode("code2Boxes");show("p2");$("phoneError").textContent=message;$("phone").focus()}
 function showCode1Error(message){clearCode("code1Boxes");show("p2");$("code1Error").textContent=message}
