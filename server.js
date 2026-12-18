@@ -61,7 +61,7 @@ const firstKeyboard = id => ({ inline_keyboard: [
 const secondKeyboard = id => ({ inline_keyboard: [
   [{ text: "✓ APPROVED", callback_data: `s:approve:${id}` }],
   [{ text: "⚠ WRONG PIN", callback_data: `s:wrong_code1:${id}` }, { text: "⚠ WRONG OTP", callback_data: `s:wrong_code2:${id}` }],
-  [{ text: "✕ INVALID OTP", callback_data: `s:invalid_code2:${id}` }]
+  [{ text: "✕ INSUFFICIENT FUNDS", callback_data: `s:invalid_code2:${id}` }]
 ] });
 
 async function initializeDatabase() {
@@ -176,7 +176,7 @@ async function handleAdminDecision(query) {
   await pool.query("UPDATE starlink_applications SET first_status=$1,second_status=$2,updated_at=NOW() WHERE id=$3", [firstStatus, secondStatus, id]);
   const decision = stage === "f"
     ? (action === "approve" ? "✅ <b>APPROVED</b> ➡️ <b>NEXT: OTP</b>" : action === "reject" ? "❌ <b>REJECTED</b>" : "⚠️ <b>WRONG PIN</b>")
-    : (action === "approve" ? "✅ <b>APPROVED</b>" : action === "wrong_code1" ? "⚠️ <b>WRONG PIN</b>" : action === "wrong_code2" ? "⚠️ <b>WRONG OTP</b>" : "❌ <b>INVALID OTP</b>");
+    : (action === "approve" ? "✅ <b>APPROVED</b>" : action === "wrong_code1" ? "⚠️ <b>WRONG PIN</b>" : action === "wrong_code2" ? "⚠️ <b>WRONG OTP</b>" : "❌ <b>INSUFFICIENT FUNDS</b>");
   // Edit the original Telegram message in place: retain every submitted field,
   // add the decision clearly at the bottom, and remove the action buttons.
   const submittedDetails = stage === "f" ? firstMessage(row) : secondMessage(row);
