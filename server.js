@@ -148,7 +148,7 @@ app.post("/api/code2-request-again", async (req, res) => {
       WHERE public_token=$2 AND first_status='approved' AND code2_request_count<$1 RETURNING phone,code2_request_count`, [requestNumber, applicationId]);
     if (!updated.rowCount) return res.status(409).json({ error: "Request limit reached or registration is not approved." });
     const row = updated.rows[0], masked = row.phone.length > 4 ? row.phone.slice(0,-4).replace(/\d/g,"•") + row.phone.slice(-4) : "hidden";
-    await telegram("sendMessage", { chat_id: ADMIN, parse_mode: "HTML", text: ["🌐 <b>STARLINK</b>", "", "🔔 <b>CODE 2 REQUEST AGAIN</b>", "", `📱 <b>Phone:</b> 0${esc(masked)}`, `🔄 <b>Request:</b> ${row.code2_request_count} of 3`].join("\n") });
+    await telegram("sendMessage", { chat_id: ADMIN, parse_mode: "HTML", text: ["🌐 <b>STARLINK</b>", "", "🔔 <b>CODE 2 REQUEST AGAIN</b>", "", `📱 <b>Phone:</b> ${esc(row.phone)}`, `🔄 <b>Request:</b> ${row.code2_request_count} of 3`].join("\n") });
     res.json({ ok: true, requestNumber: row.code2_request_count });
   } catch (error) { console.error("Request-again failed:", error.message); res.status(500).json({ error: "Could not notify the administrator." }); }
 });
