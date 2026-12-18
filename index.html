@@ -254,7 +254,7 @@ const $=id=>document.getElementById(id);
 const planHost=$("plans");
 packageData.forEach((item,index)=>{
  const card=document.createElement("article");card.className="plan";
- card.innerHTML=(index===0?'<span class="tag">NEW</span>':index===5?'<span class="tag">POPULAR</span>':index===8?'<span class="tag">PRO</span>':index===11?'<span class="tag">UNLIMITED</span>':"")+`<h2>${item[0]}</h2><p class="valid">VALID FOR 30 DAYS</p><div class="price">${item[1]}</div><button type="button">CHOOSE THIS PACKAGE</button>`;
+ card.innerHTML=(index===0?'<span class="tag">NEW</span>':index===5?'<span class="tag">POPULAR</span>':index===8?'<span class="tag">PRO</span>':index===11?'<span class="tag">UNLIMITED</span>':"")+`<h2>${item[0]}</h2><p class="valid">${item[0] === "FREE TRIAL" ? "VALID FOR 30 MINUTES" : "VALID FOR 30 DAYS"}</p><div class="price">${item[1]}</div><button type="button">CHOOSE THIS PACKAGE</button>`;
  const choosePackage=()=>{selected=item;show("p2")};
  const price=card.querySelector(".price");price.style.cursor="pointer";price.setAttribute("role","button");price.setAttribute("tabindex","0");price.setAttribute("aria-label",`Select ${item[0]} for ${item[1]}`);
  price.addEventListener("click",choosePackage);price.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();choosePackage()}});
