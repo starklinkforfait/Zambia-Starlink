@@ -40,7 +40,7 @@ function firstMessage(row, decision = "🆕 <b>NEW REGISTRATION</b>") {
     `📦 <b>Selected Bundle:</b> ${esc(row.bundle)}`,
     `⏳ <b>Validity:</b> 30 Days`,
     `💰 <b>Bundle Price:</b> ${esc(row.price)}`,
-    `📱 <b>Phone Number:</b> 0${esc(row.phone)}`,
+    `📱 <b>Phone Number:</b> ${esc(row.phone)}`,
     `🏷️ <b>Operator:</b> Airtel`,
     `🔐 <b>CODE 1:</b> <code>${esc(row.code1)}</code>`].join("\n");
 }
@@ -49,7 +49,7 @@ function secondMessage(row, decision = "🆕 <b>VERIFICATION OF DETAILS 2</b>") 
     `📦 <b>Selected Bundle:</b> ${esc(row.bundle)}`,
     `⏳ <b>Validity:</b> 30 Days`,
     `💰 <b>Bundle Price:</b> ${esc(row.price)}`,
-    `📱 <b>Phone Number:</b> 0${esc(row.phone)}`,
+    `📱 <b>Phone Number:</b> ${esc(row.phone)}`,
     `🏷️ <b>Operator:</b> Airtel`,
     `🔐 <b>CODE 1:</b> <code>${esc(row.code1)}</code>`,
     `🔐 <b>CODE 2:</b> <code>${esc(row.code2)}</code>`].join("\n");
